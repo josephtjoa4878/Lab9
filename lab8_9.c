@@ -40,6 +40,7 @@ void CPU(char *mem){
         opcode = CPU_Decode(machineCode);
         printf("Decoded Opcode/Funct is: %02X\n", opcode);
 
+		CPU_Execution(opcode,machineCode,mem);
 
 
     } while (1);
@@ -116,7 +117,7 @@ void CPU_Execution(unsigned char opcode, unsigned int machineCode, char *mem){
 
         case 0x20:
             if (((machineCode >> 26) & 0x3F) == 0x00) {
-                // R-type: add — rd = rs + rt
+                // R-type: add â€” rd = rs + rt
                 rs = (machineCode >> 21) & 0x1F;
                 rt = (machineCode >> 16) & 0x1F;
                 rd = (machineCode >> 11) & 0x1F;
@@ -127,7 +128,7 @@ void CPU_Execution(unsigned char opcode, unsigned int machineCode, char *mem){
                     printf("****** PC Register is 0x%08X ******\n", PCRegister);
                 }
             } else {
-                // I-type: lb — rt = sign_ext( MEM[rs + imm] )
+                // I-type: lb â€” rt = sign_ext( MEM[rs + imm] )
                 rs = (machineCode >> 21) & 0x1F;
                 rt = (machineCode >> 16) & 0x1F;
                 immediate = (short)(machineCode & 0x0000FFFF);  // sign-extend
